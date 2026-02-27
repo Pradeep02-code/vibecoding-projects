@@ -1,0 +1,171 @@
+:root {
+  font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light;
+  color: #202124;
+  background-color: #ffffff;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  place-items: center;
+  justify-content: center;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: #ffffff;
+}
+
+#root {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+  font-weight: 500;
+  margin-bottom: 0.5em;
+  color: #202124;
+}
+
+.greeting-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 2rem;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  border: 1px solid #e8eaed;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 400px;
+}
+
+.input-label {
+  font-size: 1.1rem;
+  color: #5f6368;
+  font-weight: 500;
+}
+
+.name-input {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  font-size: 1rem;
+  border: 1px solid #dadce0;
+  border-radius: 24px;
+  transition: all 0.2s ease;
+  outline: none;
+  color: #202124;
+  text-align: center;
+}
+
+.name-input:focus {
+  border-color: #1a73e8;
+  box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.2);
+}
+
+.greet-button {
+  border-radius: 24px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.5em;
+  font-size: 1rem;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #f8f9fa;
+  color: #3c4043;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 120px;
+}
+
+.greet-button:hover {
+  background-color: #f1f3f4;
+  box-shadow: 0 1px 2px 0 rgba(60,64,67,0.3), 0 1px 3px 1px rgba(60,64,67,0.15);
+}
+
+.greet-button:focus {
+  outline: 2px solid #1a73e8;
+  outline-offset: 2px;
+}
+
+.greet-button:active {
+  background-color: #e8eaed;
+}
+
+.greeting-message {
+  margin-top: 1rem;
+  font-size: 2rem;
+  font-weight: 400;
+  color: #1a73e8;
+  min-height: 48px;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: slideUp 0.3s ease forwards;
+}
+
+@keyframes slideUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Custom Animation Effects */
+.glowing-burst-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.glowing-burst {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(26,115,232,0.8) 50%, rgba(0,0,0,0) 100%);
+  animation: burst 1s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+  opacity: 0;
+}
+
+@keyframes burst {
+  0% {
+    transform: scale(0);
+    opacity: 1;
+    box-shadow: 0 0 20px #1a73e8, 0 0 40px #1a73e8, 0 0 60px #1a73e8;
+  }
+  50% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(50);
+    opacity: 0;
+    box-shadow: 0 0 0px #1a73e8;
+  }
+}
